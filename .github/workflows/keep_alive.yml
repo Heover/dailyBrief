@@ -1,0 +1,14 @@
+name: 保活（防止 60 天无活动被禁用）
+
+on:
+  schedule:
+    # 每月 1 号 00:00 UTC
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 保活占位
+        run: echo "$(date -u) - keep-alive ping"

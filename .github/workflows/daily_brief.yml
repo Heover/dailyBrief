@@ -1,0 +1,34 @@
+name: 每日早报推送
+
+on:
+  schedule:
+    # 每天北京时间 06:00 (UTC+8) => UTC 22:00
+    - cron: "0 22 * * *"
+  workflow_dispatch:  # 允许手动触发
+  push:
+    paths:
+      - "scripts/daily_brief.mjs"
+      - ".github/workflows/daily_brief.yml"
+
+jobs:
+  daily-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 安装依赖
+        run: npm install
+
+      - name: 获取每日早报并推送
+        env:
+          SERVER_UID: ${{ secrets.SERVER_UID }}
+          SERVER_KEY: ${{ secrets.SERVER_KEY }}
+        run: node scripts/daily_brief.mjs
